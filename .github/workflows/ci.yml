@@ -56,10 +56,14 @@ jobs:
           key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
 
       - name: Build
-        run: cargo build --verbose
+        run: cargo build --all-targets --all-features --verbose
+        env:
+          RUST_BACKTRACE: full
 
       - name: Test
-        run: cargo test --verbose
+        run: cargo test --all-targets --all-fetures --verbose
+        env:
+          RUST_BACKTRACE: full
 
   release:
     name: Release (${{ matrix.os }})
